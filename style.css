@@ -1,0 +1,237 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  font-family: "Poppins", sans-serif;
+}
+body {
+  background-color: #f4f4f4;
+  color: #222;
+}
+
+.logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #0b132b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+  z-index: 10;
+}
+.logo {
+  font-size: 30px;
+}
+.shop-name {
+  font-size: 22px;
+  font-weight: 600;
+  flex: 1;
+}
+nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+nav a:hover {
+  color: #00c3ff;
+}
+
+
+.section {
+  min-height: 100vh;
+  padding: 120px 80px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.home-section .text {
+  flex: 1;
+  animation: slideLeft 2s infinite alternate;
+}
+.home-section .image {
+  flex: 1;
+  text-align: right;
+  animation: slideRight 2s infinite alternate;
+}
+.home-section img {
+  width: 90%;
+  border-radius: 10px;
+}
+
+
+.about-section .image {
+  flex: 1;
+}
+.about-section .text {
+  flex: 1;
+  animation: popIn 2s ease-in-out;
+}
+.about-section img {
+  width: 40%;
+  border-radius: 10px;
+}
+.why-us {
+  background: #00c3ff15;
+  padding: 15px;
+  border-left: 5px solid #00c3ff;
+  margin-top: 20px;
+}
+
+
+.services-section {
+  flex-direction: column;
+  text-align: center;
+}
+.card-container {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40px;
+  gap: 20px;
+}
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+  width: 30%;
+  transition: transform 0.4s;
+  animation: float 3s ease-in-out infinite;
+}
+.card:hover {
+  transform: scale(1.05);
+}
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+
+.contact-section {
+  background: #e3f2fd;
+}
+.contact-info, .reviews {
+  flex: 1;
+  padding: 20px;
+}
+.contact-info img {
+  width: 50px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.contact-info img:hover {
+  transform: scale(1.2);
+}
+
+
+footer {
+  background: #0b132b;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 14px;
+}
+
+
+@keyframes slideLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-20px); }
+}
+@keyframes slideRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(20px); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 1200px) {
+  .section {
+    padding: 100px 60px;
+  }
+  .shop-name {
+    font-size: 1.3rem;
+  }
+}
+
+
+@media (max-width: 992px) {
+  header {
+    padding: 15px 30px;
+  }
+  .section {
+    flex-direction: column;
+    text-align: center;
+  }
+  .home-section .image,
+  .about-section .image {
+    text-align: center;
+  }
+  .home-section img,
+  .about-section img {
+    width: 80%;
+  }
+  nav a {
+    margin: 10px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .shop-name {
+    font-size: 1.1rem;
+  }
+  nav {
+    flex-direction: column;
+  }
+  nav a {
+    margin: 8px 0;
+  }
+  .section {
+    padding: 100px 30px;
+  }
+  .card {
+    width: 90%;
+  }
+  .home-section h1 {
+    font-size: 1.8rem;
+  }
+  .home-section p {
+    font-size: 1rem;
+  }
+}
+
+
+@media (max-width: 400px) {
+  .shop-name {
+    font-size: 1rem;
+  }
+  footer {
+    font-size: 0.8rem;
+  }
+}
